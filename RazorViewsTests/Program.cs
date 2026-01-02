@@ -2,7 +2,7 @@
 using RazorClassLibrary.Models;
 using System.Diagnostics;
 
-var builder = Host.CreateApplicationBuilder(args);
+var builder = WebApplication.CreateBuilder(args);
 
 var listener = new DiagnosticListener("Microsoft.AspNetCore");
 builder.Services.AddSingleton<DiagnosticSource>(listener);
@@ -20,11 +20,9 @@ builder.Services.AddRazorPages();
 // 3. Rejestracja Twojego serwisu
 builder.Services.AddScoped<EmailService>();
 
-using IHost host = builder.Build();
+var app = builder.Build();
 
-await TestRazorEmail(host.Services);
-
-await host.RunAsync();
+await TestRazorEmail(app.Services);
 
 async Task TestRazorEmail(IServiceProvider services)
 {
